@@ -22,32 +22,38 @@ export default function ChatbotButton() {
         <div className="absolute inset-0 rounded-full bg-primary/50 blur-xl group-hover:blur-2xl transition-all duration-300" />
       </Button>
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 animate-in fade-in duration-300 backdrop-blur-sm"
-          onClick={() => setIsOpen(false)}
-        >
-          <div
-            className="relative w-full h-full sm:h-[600px] sm:max-w-2xl bg-background rounded-none sm:rounded-xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 border-2 border-primary/20"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <div
+        className={`fixed top-0 right-0 h-screen w-full sm:w-[450px] md:w-[500px] z-40 transition-transform duration-500 ease-in-out ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <div className="relative h-full bg-background shadow-2xl border-l-2 border-primary/20">
+          <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-r from-[#1c4cbb] to-[#2166cc] flex items-center justify-between px-4 z-10">
+            <h3 className="text-white font-semibold text-lg">Chat with Us</h3>
             <Button
               size="icon"
               variant="ghost"
               onClick={() => setIsOpen(false)}
-              className="absolute top-3 right-3 z-10 bg-background/80 backdrop-blur-sm hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110"
+              className="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white transition-all duration-300 hover:scale-110"
               data-testid="button-chatbot-close"
             >
               <X className="h-5 w-5" />
             </Button>
-            <iframe
-              src="https://bacchat.audamaur.workers.dev/"
-              className="w-full h-full border-0"
-              title="Born Again Church Chat"
-              allow="microphone"
-            />
           </div>
+          <iframe
+            src="https://bacchat.audamaur.workers.dev/"
+            className="w-full h-full border-0 pt-16"
+            title="Born Again Church Chat"
+            allow="microphone"
+          />
         </div>
+      </div>
+
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/30 z-30 backdrop-blur-sm animate-in fade-in duration-300"
+          onClick={() => setIsOpen(false)}
+        />
       )}
     </>
   );
