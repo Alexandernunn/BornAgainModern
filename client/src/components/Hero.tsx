@@ -71,17 +71,6 @@ export default function Hero() {
           </a>
         </div>
 
-        <button
-          onClick={scrollToAbout}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce hover:scale-110 transition-transform duration-300"
-          aria-label="Scroll to About section"
-          data-testid="button-scroll-down"
-        >
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-white/70 text-sm font-medium">Scroll to explore</span>
-            <ChevronDown className="h-10 w-10 text-white/80 drop-shadow-lg" />
-          </div>
-        </button>
       </div>
     </section>
   );

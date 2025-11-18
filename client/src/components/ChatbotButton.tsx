@@ -7,27 +7,6 @@ export default function ChatbotButton() {
 
   return (
     <>
-      <Button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-24 right-6 z-50 px-6 py-3 h-auto rounded-full shadow-2xl bg-gradient-to-br from-[#1c4cbb] to-[#2166cc] hover:from-[#2166cc] hover:to-[#1736b2] transition-all duration-300 hover:scale-105 group"
-        data-testid="button-chatbot-toggle"
-      >
-        <div className="absolute inset-0 rounded-full bg-white/20 group-hover:bg-white/30 transition-all duration-300" />
-        <div className="flex items-center gap-2 relative z-10">
-          {isOpen ? (
-            <>
-              <X className="h-5 w-5 text-white transform group-hover:rotate-90 transition-transform duration-300" />
-              <span className="text-white font-semibold text-sm">Close Chat</span>
-            </>
-          ) : (
-            <>
-              <MessageCircle className="h-5 w-5 text-white transform group-hover:scale-110 transition-transform duration-300" />
-              <span className="text-white font-semibold text-sm">Chat with Us</span>
-            </>
-          )}
-        </div>
-        <div className="absolute inset-0 rounded-full bg-primary/50 blur-xl group-hover:blur-2xl transition-all duration-300" />
-      </Button>
 
       <div
         className={`fixed top-0 right-0 h-screen w-full sm:w-[450px] md:w-[500px] z-40 transition-transform duration-500 ease-in-out ${
